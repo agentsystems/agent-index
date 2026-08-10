@@ -225,6 +225,8 @@ class IndexBuilder:
         merged_data['description'] = identity_data.get('description')
         merged_data['container_image'] = identity_data.get('container_image')
         merged_data['source_repository_url'] = identity_data.get('source_repository_url')
+        if identity_data.get('agent_card_url') is not None:
+            merged_data['agent_card_url'] = identity_data['agent_card_url']
         merged_data['primary_function'] = identity_data.get('primary_function')
         merged_data['tags'] = identity_data.get('tags')
         merged_data['capabilities'] = identity_data.get('capabilities')
@@ -404,7 +406,7 @@ class IndexBuilder:
             developer_name = agent['developer']
             developer_data = self.developers.get(developer_name, {})
 
-            agents_list.append({
+            agent_record = {
                 # Core fields
                 'developer': developer_name,
                 'name': agent['name'],
@@ -438,7 +440,10 @@ class IndexBuilder:
 
                 # Version info
                 '_available_versions': agent.get('_available_versions', []),
-            })
+            }
+            if agent.get('agent_card_url') is not None:
+                agent_record['agent_card_url'] = agent['agent_card_url']
+            agents_list.append(agent_record)
 
         agents_index = {
             'agents': agents_list,
