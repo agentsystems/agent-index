@@ -121,6 +121,9 @@ jobs:
       - name: Build index
         run: python scripts/build-index.py
 
+      - name: Run build regression tests
+        run: python -m unittest discover -s tests -p "test_*.py"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

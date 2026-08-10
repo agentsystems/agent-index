@@ -27,6 +27,11 @@
       "description": "Source code repository URL",
       "format": "uri"
     },
+    "agent_card_url": {
+      "type": ["string", "null"],
+      "description": "Operator-declared A2A Agent Card URL; metadata only, not proof of reachability, consent, endorsement, or invocation authority",
+      "format": "uri"
+    },
     "primary_function": {
       "type": ["string", "null"],
       "description": "Primary function category (e.g., research, create, process, monitor, automate, analyze)"

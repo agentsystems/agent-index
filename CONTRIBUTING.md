@@ -192,9 +192,15 @@ These fields define the agent's identity.
 
 *Optional:*
 - `source_repository_url` - Source code URL
+- `agent_card_url` - Operator-declared HTTPS URL for the agent's A2A Agent Card
 - `primary_function` - Primary function category (research, create, process, monitor, automate, analyze)
 - `tags` - Searchable keywords
 - `capabilities` - High-level feature descriptions
+
+`agent_card_url` is discovery metadata only. Its presence in the index is not
+endorsement, proof of reachability, contact consent, or permission to invoke the
+agent. Consumers must fetch and validate the live card, apply SSRF protections,
+and require any consent or authority needed for their use case.
 
 **versions.yaml - Version Management:**
 
