@@ -1,0 +1,35 @@
+version: "0.1.0"
+readiness_level: beta
+container_image_access: public
+source_repository_access: public
+model_dependencies:
+  - gemma3:1b
+required_egress: []
+required_integrations: []
+input_types:
+  - type: text
+    mime_types: [text/plain]
+output_types:
+  - type: json
+    mime_types: [application/json]
+input_schema:
+  notes:
+    type: text
+    required: true
+    label: "Meeting notes"
+    description: "Free-form meeting notes (up to 20,000 characters)"
+facets:
+  context: professional
+  autonomy: Assist
+  latency: real-time
+  cost_profile: free
+  modalities: [text]
+  domains: [productivity]
+  model_tooling: [LLM]
+  industries: []
+  integrations: []
+release_notes: |
+  First release.
+  - Extracts task, owner and deadline from meeting notes
+  - Recognizes bullets, checkboxes and "Action:" markers
+  - Rule-based pass plus gemma3:1b to catch missed items; falls back to rules if the model is unavailable
