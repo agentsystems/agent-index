@@ -1,0 +1,19 @@
+developer: YashasP19
+name: action-items-agent
+description: "Turns messy meeting notes into a clean list of action items with owner and deadline. Rule-based extraction plus a small local model (gemma3:1b) to catch missed items."
+
+container_image: "ghcr.io/yashasp19/action-items-agent"
+source_repository_url: "https://github.com/YashasP19/action-items-agent"
+
+primary_function: process
+
+tags:
+  - meetings
+  - productivity
+  - notes
+  - tasks
+
+capabilities:
+  - Extract action items from free-form meeting notes
+  - "Detect task owners from 'Name will ...' and 'Name: ...' patterns"
+  - Detect deadlines such as weekdays, dates, "end of week" and ISO dates
